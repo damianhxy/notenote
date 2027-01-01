@@ -31,7 +31,9 @@ const updateStmt = db.prepare(
   "UPDATE posts SET karma = ?, upvotes = ?, downvotes = ?, comments = ? WHERE _id = ?",
 );
 const topStmt = db.prepare("SELECT * FROM posts ORDER BY karma DESC LIMIT 20");
-const searchTagsStmt = db.prepare("SELECT * FROM posts WHERE tags LIKE ? ESCAPE '\\'");
+const searchTagsStmt = db.prepare(
+  "SELECT * FROM posts WHERE EXISTS (SELECT 1 FROM json_each(tags) WHERE value LIKE ? ESCAPE '\\')",
+);
 const searchDescStmt = db.prepare("SELECT * FROM posts WHERE description LIKE ? ESCAPE '\\'");
 
 function getStreamStmt(following) {
