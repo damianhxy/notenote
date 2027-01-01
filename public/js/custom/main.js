@@ -21,15 +21,16 @@ $(function () {
   $(".close.com").click(function () {
     if (confirm("Are you sure?")) {
       const $card = $(this).closest(".card");
-      const $comment = $(this).closest(".cardcom");
       const dtarget = $card.data("postid");
       const index = $(this).data("index");
+      const date = $(this).siblings(".comdate").data("date");
+      const reload = () => location.reload();
       $.ajax({
         url: "/posts/comment/" + dtarget + "/" + index,
         type: "DELETE",
-        success: function () {
-          $comment.remove();
-        },
+        data: { date: date },
+        success: reload,
+        statusCode: { 409: reload }, // The comments have moved since this page was loaded
       });
     }
   });

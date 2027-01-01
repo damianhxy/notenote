@@ -123,6 +123,7 @@ module.exports = function (app, express) {
       isEqual: require("../helpers/isEqual.js"),
       string: require("../helpers/string.js"),
       add: require("../helpers/add.js"),
+      encodeURIComponent: encodeURIComponent,
     },
     partials: {
       post: require("../views/partials/post.handlebars"),

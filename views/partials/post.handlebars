@@ -12,7 +12,7 @@
     <div class="cardtags">
         <span>Tags: </span>
         {{#each this.tags}}
-        <a href="/posts/search?query={{this}}">{{this}}</a>
+        <a href="/posts/search?query={{encodeURIComponent this}}">{{this}}</a>
         {{/each}}
     </div>
     <div class="cardcontrols">
