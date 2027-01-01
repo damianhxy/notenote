@@ -79,7 +79,17 @@ router.post(
   },
 );
 
-router.delete("/comment/:id/:index", auth, csrfValidate, async function (req, res) {
+// Comments are deleted by position, so refuse if they have moved since the page was loaded.
+function checkComment(req, res, next) {
+  const comments = post.get(req.params.id)?.comments ?? [];
+  if (req.body?.date && comments[req.params.index]?.date !== req.body.date) {
+    req.session.error = "The comments have changed, please try again";
+    return res.status(409).json({ error: "Comment has moved" });
+  }
+  next();
+}
+
+router.delete("/comment/:id/:index", auth, csrfValidate, checkComment, async function (req, res) {
   try {
     await post.deleteComment(req.params.id, req.params.index);
     res.end();
